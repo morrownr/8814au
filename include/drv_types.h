@@ -1839,4 +1839,11 @@ int rtw_suspend_free_assoc_resource(_adapter *padapter);
 	#include <pci_hal.h>
 #endif
 
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(7, 1, 0))
+#undef strncpy
+static inline char *_rtw_compat_strncpy(char *dest, const char *src, size_t count)
+{ size_t i; for (i = 0; i < count && src[i] != 0; i++) dest[i] = src[i]; for (; i < count; i++) dest[i] = 0; return dest; }
+#define strncpy(d, s, n) _rtw_compat_strncpy((d), (s), (n))
+#endif
+
 #endif /* __DRV_TYPES_H__ */
